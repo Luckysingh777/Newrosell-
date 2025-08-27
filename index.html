@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Updated viewport for mobile friendliness and disabled zooming -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>NEWRO - Login</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - El Messiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Base styles with El Messiri font and dark theme */
+        body {
+            font-family: 'El Messiri', sans-serif;
+            background-color: #0d0d1a; /* Dark black/purple background */
+            color: #d1c4e9; /* Light purple/white text */
+            /* Disable text copying */
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            /* No scrolling */
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        /* Premium particle animation background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Responsive text sizes with El Messiri for headings */
+        h1, h2, h3 {
+            font-family: 'El Messiri', sans-serif;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(167, 139, 250, 0.7);
+        }
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+        h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+        h3 { font-size: clamp(1.2rem, 3vw, 1.8rem); }
+        
+        /* SVG text animation */
+        #appHeaderSvgContainer {
+            text-align: center;
+            margin: 1rem 0 2.5rem 0;
+        }
+
+        #appHeaderSvgContainer svg { 
+            width: 100%; 
+            max-width: 800px;
+            height: auto; 
+            margin: 0 auto; 
+            display: block; 
+        }
+
+        #appHeaderSvgContainer svg text {
+            font-family: 'El Messiri', sans-serif;
+            text-anchor: middle;
+            dominant-baseline: middle;
+            text-transform: uppercase;
+            animation: strokeAppHeader 5s infinite alternate;
+            stroke-width: 1.2;
+            stroke: #a78bfa; /* Match purple theme */
+            font-size: 140px;
+            fill: rgba(15, 23, 42, 0);
+            font-weight: 700;
+        }
+
+        @keyframes strokeAppHeader {
+            0% { fill: rgba(15, 23, 42, 0); stroke: #a78bfa; stroke-dashoffset: 25%; stroke-dasharray: 0 50%; stroke-width: 1.2; }
+            70% { fill: rgba(15, 23, 42, 0); stroke: #8b5cf6; }
+            80% { fill: rgba(15, 23, 42, 0); stroke: #a78bfa; stroke-width: 2.5; }
+            100% { fill: #f1f5f9; stroke: rgba(14, 165, 233, 0); stroke-dashoffset: -25%; stroke-dasharray: 50% 0; stroke-width: 0; }
+        }
+
+        /* Card styles with a high-tech, glowing look */
+        .card {
+            background-color: rgba(25, 25, 40, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.15), 0 0 10px rgba(255, 255, 255, 0.05) inset;
+            transition: all 0.5s ease-in-out;
+            transform-style: preserve-3d;
+        }
+        
+        .login-btn {
+            background-image: linear-gradient(to right, #6b21a8, #7e22ce, #a855f7);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+        }
+        .login-btn:hover {
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.9);
+            transform: translateY(-2px);
+        }
+        
+        .get-key-btn {
+            color: #a78bfa;
+            border: 1px solid #a78bfa;
+            transition: all 0.3s ease;
+        }
+        .get-key-btn:hover {
+            background-color: rgba(167, 139, 250, 0.1);
+        }
+        
+        .input-field {
+            background-color: rgba(30, 30, 50, 0.8);
+            border: 1px solid rgba(167, 139, 250, 0.4);
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 8px rgba(139, 92, 246, 0.8);
+        }
+        
+        .checkbox-container {
+            border: 1px solid rgba(167, 139, 250, 0.4);
+            background-color: rgba(30, 30, 50, 0.8);
+            transition: all 0.3s ease;
+        }
+        .checkbox-container:checked {
+            background-color: #8b5cf6;
+            border-color: #8b5cf6;
+        }
+        
+        .message-box {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            border: 1px solid #f87171;
+        }
+
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: rgba(25, 25, 40, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.15), 0 0 10px rgba(255, 255, 255, 0.05) inset;
+            padding: 2rem;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 400px;
+        }
+        .btn-primary {
+            background-image: linear-gradient(to right, #6b21a8, #7e22ce, #a855f7);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.9);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive adjustments for SVG text */
+        @media (max-width: 768px) {
+            #appHeaderSvgContainer svg text { font-size: 100px; }
+        }
+        @media (max-width: 480px) {
+            #appHeaderSvgContainer svg text { font-size: 70px; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Particle animation background -->
+    <div id="particles-js"></div>
+    
+    <!-- Main login container -->
+    <div class="w-full max-w-md mx-auto">
+        
+        <div class="p-8 card rounded-2xl text-center">
+            <!-- SVG Heading inside the box -->
+            <div id="appHeaderSvgContainer" class="mb-8">
+                <svg viewBox="0 0 800 120">
+                    <text x="50%" y="50%">NEWRO PREDICTOR</text>
+                </svg>
+            </div>
+            
+            <h2 class="text-2xl font-bold mb-8">Access Key Login</h2>
+            
+            <form id="login-form">
+                <div class="mb-6">
+                    <label for="access-key" class="block text-gray-400 font-semibold mb-2 text-left">Enter Key</label>
+                    <input type="password" id="access-key" placeholder="••••••••" class="input-field w-full px-5 py-3 rounded-xl text-white">
+                </div>
+                
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="remember-me" class="checkbox-container w-4 h-4 rounded-md cursor-pointer transition">
+                        <label for="remember-me" class="ml-2 text-gray-400">Remember Me</label>
+                    </div>
+                    <a href="https://t.me/SIGNALX_ADMIN" target="_blank" rel="noopener noreferrer" class="get-key-btn px-4 py-2 rounded-xl text-sm font-semibold">
+                        Get Key
+                    </a>
+                </div>
+                
+                <div id="status-message" class="hidden message-box p-3 rounded-lg mb-6 text-sm font-medium"></div>
+
+                <button type="submit" id="login-btn" class="login-btn w-full py-4 rounded-xl font-bold text-white text-lg">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="message-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4" id="message-modal-title">Notification</h3>
+            <p id="message-modal-message" class="text-gray-300 mb-6"></p>
+            <div class="flex justify-end">
+                <button id="close-message-modal" class="btn-primary px-6 py-3 rounded-xl">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particles.js script -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCP7K8lTOOmbDfrYGCnSqqGDoaJYzMIP88",
+            authDomain: "newro-7f7c8.firebaseapp.com",
+            projectId: "newro-7f7c8",
+            storageBucket: "newro-7f7c8.firebasestorage.app",
+            messagingSenderId: "255619551502",
+            appId: "1:255619551502:web:b9b4669a6febe44515875f",
+            databaseURL: "https://newro-7f7c8-default-rtdb.asia-southeast1.firebasedatabase.app"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        // Database path for access keys
+        const keysPath = "accessKeys";
+
+        // Initialize particles.js for a high-tech effect
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                "particles": {
+                    "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                    "color": { "value": "#8b5cf6" }, // Purple particles
+                    "shape": { "type": "star", "stroke": { "width": 0, "color": "#ffffff" }, "polygon": { "nb_sides": 5 } },
+                    "opacity": { "value": 0.5, "random": true, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } },
+                    "size": { "value": 2, "random": true, "anim": { "enable": false, "speed": 40, "size_min": 0.1, "sync": false } },
+                    "line_linked": { "enable": true, "distance": 150, "color": "#a78bfa", "opacity": 0.4, "width": 1 },
+                    "move": { "enable": true, "speed": 1.5, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false, "attract": { "enable": false, "rotateX": 600, "rotateY": 1200 } }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                    "modes": { "repulse": { "distance": 100, "duration": 0.4 }, "push": { "particles_nb": 4 } }
+                },
+                "retina_detect": true
+            });
+
+            // --- UI Elements ---
+            const loginForm = document.getElementById('login-form');
+            const accessKeyInput = document.getElementById('access-key');
+            const rememberMeCheckbox = document.getElementById('remember-me');
+            const statusMessage = document.getElementById('status-message');
+            const messageModal = document.getElementById('message-modal');
+            const messageModalTitle = document.getElementById('message-modal-title');
+            const messageModalMessage = document.getElementById('message-modal-message');
+            const closeMessageModalBtn = document.getElementById('close-message-modal');
+            
+            // --- Modal function to replace alert() ---
+            function showMessageModal(title, message, callback) {
+                messageModalTitle.textContent = title;
+                messageModalMessage.textContent = message;
+                messageModal.style.display = 'flex';
+                closeMessageModalBtn.onclick = () => {
+                    messageModal.style.display = 'none';
+                    if (callback) callback();
+                };
+            }
+
+            // --- Authentication Logic with Firebase Realtime Database ---
+            signInAnonymously(auth)
+                .then(() => {
+                    console.log("Signed in anonymously");
+                    
+                    // Check for a saved key in localStorage on page load
+                    const savedKey = localStorage.getItem('accessKey');
+                    if (savedKey) {
+                        validateKey(savedKey, true);
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error during authentication:", error);
+                    showMessageModal('Error', `Authentication failed: ${error.message}`);
+                });
+
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const enteredKey = accessKeyInput.value.trim();
+
+                if (enteredKey) {
+                    validateKey(enteredKey, false);
+                } else {
+                    showStatusMessage("Please enter an access key.", 'error');
+                }
+            });
+
+            function validateKey(key, isSavedKeyCheck) {
+                const keysRef = ref(db, keysPath);
+                
+                onValue(keysRef, (snapshot) => {
+                    const data = snapshot.val();
+                    let keyFound = false;
+                    let keyData = null;
+                    let keyId = null;
+                    
+                    if (data) {
+                        Object.keys(data).forEach((id) => {
+                            if (data[id].key === key) {
+                                keyFound = true;
+                                keyData = data[id];
+                                keyId = id;
+                            }
+                        });
+                    }
+                    
+                    if (keyFound && keyData) {
+                        const now = new Date();
+                        const expiry = keyData.expiry ? new Date(keyData.expiry) : null;
+                        
+                        if (keyData.status === 'Active' && (expiry === null || expiry > now)) {
+                            if (isSavedKeyCheck) {
+                                showMessageModal("Success", "Login successful! Redirecting...", () => {
+                                    // **MODIFIED**: Redirect to the new URL
+                                    window.location.href = "https://newrosell-ultra-v1.netlify.app/";
+                                });
+                            } else {
+                                showStatusMessage("Login successful! Redirecting...", 'success');
+                                if (rememberMeCheckbox.checked) {
+                                    localStorage.setItem('accessKey', key);
+                                } else {
+                                    localStorage.removeItem('accessKey');
+                                }
+                                setTimeout(() => {
+                                    // **MODIFIED**: Redirect to the new URL
+                                    window.location.href = "https://newrosell-ultra-v1.netlify.app/";
+                                }, 1500);
+                            }
+                        } else {
+                            if (isSavedKeyCheck) {
+                                localStorage.removeItem('accessKey');
+                                showStatusMessage("Your saved key is no longer valid. Please log in again.", 'error');
+                            } else {
+                                showStatusMessage("Invalid or expired key.", 'error');
+                            }
+                        }
+                    } else {
+                        if (isSavedKeyCheck) {
+                            localStorage.removeItem('accessKey');
+                        } else {
+                            showStatusMessage("Invalid access key.", 'error');
+                        }
+                    }
+                }, (error) => {
+                    console.error("Error validating key:", error);
+                    showStatusMessage(`An error occurred: ${error.message}`, 'error');
+                }, { onlyOnce: true }); // Use onlyOnce to avoid multiple redirects if the database changes
+            }
+
+            function showStatusMessage(message, type) {
+                statusMessage.textContent = message;
+                statusMessage.classList.remove('hidden');
+                
+                // Reset classes
+                statusMessage.classList.remove('bg-green-500/10', 'text-green-400', 'border-green-400', 'message-box');
+                
+                if (type === 'success') {
+                    statusMessage.classList.add('bg-green-500/10', 'text-green-400', 'border-green-400');
+                } else if (type === 'error') {
+                    statusMessage.classList.add('message-box');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
